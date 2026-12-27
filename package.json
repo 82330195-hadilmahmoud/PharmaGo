@@ -7,7 +7,9 @@
     "server:dev": "npm --prefix server run dev",
     "client": "npm --prefix client run dev",
     "client:build": "npm --prefix client run build",
-    "init:db": "node server/src/initDb.js"
+    "init:db": "node server/src/initDb.js",
+    "build": "npm --prefix server ci && npm --prefix client ci --include=dev && npm --prefix client run build",
+    "start": "node server/server.js"
   },
   "keywords": [
     "pharmacy",
