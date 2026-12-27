@@ -45,6 +45,13 @@ app.use('/api/public', publicRoutes);
 app.use('/api/customer', customerRoutes);
 app.use('/api/admin', adminRoutes);
 
+// Serve the built React app, and let React Router handle page URLs
+const clientDist = path.join(__dirname, '../client/dist');
+app.use(express.static(clientDist));
+app.get(/^\/(?!api\/|uploads\/).*/, (req, res) => {
+  res.sendFile(path.join(clientDist, 'index.html'));
+});
+
 // Global Error Handler
 app.use((err, req, res, next) => {
   console.error('Unhandled Error:', err);
